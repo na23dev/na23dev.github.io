@@ -124,7 +124,7 @@ git commit -m "新增文章:戰鬥手感調整筆記"
 git push
 ```
 
-推上去後 GitHub Actions 會自動 build 並部署,**約 40 秒**後 https://nate0815.github.io/ 就更新了。
+推上去後 GitHub Actions 會自動 build 並部署,**約 40 秒**後 https://na23dev.github.io/ 就更新了。
 
 想確認部署狀況:
 
@@ -154,7 +154,7 @@ gh run list --limit 3
     - 2D
   links:
     - { text: "遊玩", url: "https://你的帳號.itch.io/遊戲" }
-    - { text: "原始碼", url: "https://github.com/nate0815/專案" }
+    - { text: "原始碼", url: "https://github.com/na23dev/專案" }
 ```
 
 **封面圖**放到 `source/asset/portfolio/`(資料夾不存在就自己建),然後 `cover` 欄位寫 `/asset/portfolio/檔名.jpg`。尺寸 630×500(itch.io 封面的原尺寸)或同比例,壓到 200 KB 以內。
@@ -229,7 +229,7 @@ gh run list --limit 3
 AI 改網站的程式、樣式、設定或作品資料時,不會直接上線,而是開一個 **PR(Pull Request)** 給你看。
 你按下 Merge 之後才會上線。你自己發文章不用走這個流程。
 
-1. **打開 AI 給你的 PR 網址**(長得像 `https://github.com/nate0815/nate0815.github.io/pull/12`)。
+1. **打開 AI 給你的 PR 網址**(長得像 `https://github.com/na23dev/na23dev.github.io/pull/12`)。
 2. **看最下面的檢查結果**:
    - 綠色勾勾 ✅ `Build check` → 網站能正常產生
    - 紅色叉叉 ❌ → 先不要合併,把畫面截圖給 AI 修

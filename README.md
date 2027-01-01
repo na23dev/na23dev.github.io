@@ -1,6 +1,6 @@
 # NA23.Chiao
 
-**Chiao(NA23)的個人網站:遊戲開發心得、讀書筆記與作品集。** 線上網址:https://nate0815.github.io/
+**Chiao(NA23)的個人網站:遊戲開發心得、讀書筆記與作品集。** 線上網址:https://na23dev.github.io/
 
 Hexo 8 + Fluid 主題,推上 `main` 由 GitHub Actions 自動部署到 GitHub Pages。
 

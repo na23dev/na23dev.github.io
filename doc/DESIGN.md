@@ -14,9 +14,9 @@
 |---|---|
 | 定位 | 個人網站 = 部落格 + 作品集 |
 | 站名與署名 | **NA23.Chiao** — 網名 NA23 與本名 Chiao 並列,兩者份量相等。**凡是顯示站名或作者的地方一律寫完整的 `NA23.Chiao`**,不單獨寫 `NA23` 或 `Chiao` |
-| 目前網址 | https://nate0815.github.io/ |
+| 目前網址 | https://na23dev.github.io/ |
 | 規劃網址 | `https://na23.dev`(尚未購買) |
-| GitHub 帳號名 | **要改**(尚未改),改成與對外品牌一致的名稱。已知代價:repo 要跟著改成 `<新名稱>.github.io`,GitHub Pages 不會轉址,舊的網站連結會失效 |
+| GitHub 帳號名 | `na23dev`(2027-01-01 改名)。repo 為 `na23dev.github.io`;GitHub Pages 不會轉址,舊的網站連結已失效 |
 | 語言 | 繁體中文(`zh-TW`)單語。**不自己維護第二語言**;外國訪客用選單的 Translate 看機器翻譯(見第 3 節) |
 
 `NA23.Chiao` 出現的位置,以及各自在哪裡設定:

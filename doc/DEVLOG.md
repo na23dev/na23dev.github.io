@@ -29,7 +29,8 @@
 **要 Chiao 提供或決定**
 
 - [ ] Email 圖示:對外專用的新信箱辦好後,加回「關於」頁,並把「聯絡」那句改回可以寄信
-- [ ] GitHub 帳號改名:Chiao 改好帳號與 repo 名稱後,由 AI 更新 repo 內所有舊網址(用舊帳號名搜尋整個 repo;`asset` 與 `doc` 的歷史紀錄不改)
+- [x] GitHub 帳號改名為 `na23dev`,repo 內的舊網址已更新(2027-01-01)
+- [ ] itch.io、IG、X、噗浪等個人檔案上的網站連結改成 https://na23dev.github.io/
 - [ ] 綠界贊助:銀行驗證通過後申請金流,拿到網址後改「關於」頁按鈕(申請項目與按鈕做法見「2026-10-18 — 關於頁加上 Ko-fi 贊助按鈕」)
 - [ ] 自訂網域 `na23.dev`:購買並設定(CNAME 放 `source/CNAME`;`_config.fluid.yml` 裡 Translate 那兩行連結的 `u=` 要一起改)
 - [ ] UwU、There Is No Loop 的 `role`,以及 UwU 的玩法標籤
@@ -63,6 +64,24 @@
 **長期留意**
 
 - [ ] `asset/` 原圖備份接近 100 MB 時,重新評估存放方式
+
+---
+
+## 2027-01-01 — GitHub 改名為 na23dev,更新所有網址
+
+**做了什麼**
+
+- 帳號改名為 `na23dev`,repo 改為 `na23dev.github.io`,網站網址變成 https://na23dev.github.io/
+- 更新網站設定(`_config.yml` 的 `url`、Translate 連結、「關於」頁的 GitHub 連結)、文章內的 repo 連結,以及 README、DESIGN、TECH、WORKFLOW
+
+**為什麼**
+
+- 使用者裁決帳號名要與對外品牌一致
+- 本檔舊段落裡的舊名稱是當時的紀錄,不改
+
+**驗證了什麼**
+
+- 重建後 `public/` 裡找不到舊帳號名
 
 ---
 

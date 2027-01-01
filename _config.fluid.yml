@@ -394,8 +394,8 @@ navbar:
     - key: "translate"
       name: "Translate"
       submenu:
-        - { key: "en", name: "English", link: "https://translate.google.com/translate?sl=zh-TW&tl=en&u=https://nate0815.github.io/" }
-        - { key: "ja", name: "日本語", link: "https://translate.google.com/translate?sl=zh-TW&tl=ja&u=https://nate0815.github.io/" }
+        - { key: "en", name: "English", link: "https://translate.google.com/translate?sl=zh-TW&tl=en&u=https://na23dev.github.io/" }
+        - { key: "ja", name: "日本語", link: "https://translate.google.com/translate?sl=zh-TW&tl=ja&u=https://na23dev.github.io/" }
     #- { key: "links", link: "/links/", icon: "iconfont icon-link-fill" }
 
 # 搜索功能，基于 hexo-generator-search 插件，若已安装其他搜索插件请关闭此功能，以避免生成多余的索引文件
@@ -1024,7 +1024,7 @@ about:
   # More icons can be found from https://hexo.fluid-dev.com/docs/en/icon/  `class` is the css class of the icon. If adding `qrcode`, the icon is no longer a link, but a hovering QR code
   icons:
     # 交叉連結到你其他的帳號,對「搜尋名字找到你」很有幫助,之後有帳號再往下加
-    - { class: "iconfont icon-github-fill", link: "https://github.com/nate0815", tip: "GitHub" }
+    - { class: "iconfont icon-github-fill", link: "https://github.com/na23dev", tip: "GitHub" }
     # 主題的圖示字型沒有 itch.io,這個圖示是 source/css/custom.css 自己補的
     - { class: "icon-itchio", link: "https://na23dev.itch.io/", tip: "itch.io" }
     - { class: "iconfont icon-instagram-fill", link: "https://www.instagram.com/chiaoguy/", tip: "Instagram" }

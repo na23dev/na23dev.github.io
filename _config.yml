@@ -13,7 +13,7 @@ timezone: Asia/Taipei
 
 # URL
 ## 目前使用 GitHub Pages 預設網址;之後買到 na23.dev 後改成 https://na23.dev
-url: https://nate0815.github.io
+url: https://na23dev.github.io
 permalink: posts/:title/
 permalink_defaults:
 pretty_urls:
