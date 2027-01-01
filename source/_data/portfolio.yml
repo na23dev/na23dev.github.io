@@ -35,6 +35,7 @@
     - 多結局
   links:
     - { text: "遊玩", url: "https://na23dev.itch.io/do-you-know-what-youre-saying" }
+    - { text: "開發筆記", url: "/posts/do-you-know-dev-notes/" }
 
 - title: MISSION XMAS
   desc: 把聖誕樹掛滿奇怪的東西,拍一張拍立得帶走。
