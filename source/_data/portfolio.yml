@@ -23,12 +23,24 @@
 
 # ---------- 個人作品 ----------
 
+- title: 你知道你在說什麼嗎
+  desc: 老闆的話有一半聽不清楚,你來填。
+  cover: /asset/portfolio/do-you-know-what-youre-saying.jpg
+  year: 2026
+  role: 設計、美術指導、文案
+  featured: true
+  tags:
+    - 互動敘事
+    - 填空
+    - 多結局
+  links:
+    - { text: "遊玩", url: "https://na23dev.itch.io/do-you-know-what-youre-saying" }
+
 - title: MISSION XMAS
   desc: 把聖誕樹掛滿奇怪的東西,拍一張拍立得帶走。
   cover: /asset/portfolio/mission-xmas.jpg
   year: 2026
   role: 設計、美術指導、程式
-  featured: true
   tags:
     - 裝飾
     - 休閒
@@ -137,5 +149,5 @@
 #     - 平台跳躍
 #   links:
 #     - { text: "遊玩", url: "https://你的帳號.itch.io/遊戲" }
-#     - { text: "原始碼", url: "https://github.com/nate0815/專案" }
+#     - { text: "原始碼", url: "https://github.com/na23dev/專案" }
 # ------------------------------------------------------------

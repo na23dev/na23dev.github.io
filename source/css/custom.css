@@ -541,16 +541,25 @@ a.na-support:focus-visible {
 }
 
 /* ---------- 主題圖示字型沒有的圖示 ----------
-   itch.io:用 mask 套 SVG,顏色取 currentColor,
+   itch.io、X:用 mask 套 SVG,顏色取 currentColor,
    所以深淺色模式與滑鼠懸停的顏色都會自動跟著連結變,不用另寫深色版 */
-.icon-itchio {
+.icon-itchio,
+.icon-x {
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -.125em;
   background-color: currentColor;
+}
+
+.icon-itchio {
   -webkit-mask: url(/asset/default/itchio.svg) no-repeat center / contain;
   mask: url(/asset/default/itchio.svg) no-repeat center / contain;
+}
+
+.icon-x {
+  -webkit-mask: url(/asset/default/x.svg) no-repeat center / contain;
+  mask: url(/asset/default/x.svg) no-repeat center / contain;
 }
 
 /* ---------- 手機版調整 ----------

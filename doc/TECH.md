@@ -14,7 +14,7 @@
 | 主題 | [Fluid](https://github.com/fluid-dev/hexo-theme-fluid) | 1.9.9 |
 | 內容格式 | Markdown | — |
 | 執行環境 | Node.js | 本機 22.13.0 / CI 22 |
-| 版本控制 | Git + GitHub | repo `nate0815/nate0815.github.io` |
+| 版本控制 | Git + GitHub | repo `na23dev/na23dev.github.io` |
 | CI/CD | GitHub Actions | `.github/workflows/deploy.yml` |
 | 託管 | GitHub Pages(官方 Actions 部署模式) | — |
 
@@ -107,7 +107,7 @@ Fluid 的 `theme_inject` 沒有「首頁內容區」這個插入點,所以 `scri
 
 Google 翻譯代理是由 Google 的伺服器去抓網頁,它連不到 `localhost`。所以本機預覽時點 Translate,翻的是**線上版的首頁**,不是你正在預覽的頁面。要驗證只能推上線後,實際開 `https://translate.google.com/translate?sl=zh-TW&tl=en&u=<線上網址>` 看。
 
-透過代理瀏覽時,網域會變成 `nate0815-github-io.translate.goog`,而且 Google 會在視窗最上面加一條工具列並把整頁往下推。`na23.js` 偵測到這個網域會在 `<html>` 加上 `data-na-translated`,`custom.css` 據此把導覽列從「釘在視窗頂端」改成「跟著頁面走」,就不會被工具列蓋住,也不必知道工具列多高。
+透過代理瀏覽時,網域會變成 `na23dev-github-io.translate.goog`,而且 Google 會在視窗最上面加一條工具列並把整頁往下推。`na23.js` 偵測到這個網域會在 `<html>` 加上 `data-na-translated`,`custom.css` 據此把導覽列從「釘在視窗頂端」改成「跟著頁面走」,就不會被工具列蓋住,也不必知道工具列多高。
 
 **翻譯代理會改寫頁面上所有的連結。** 包括選單裡那兩個指向 `translate.google.com` 的連結,會被改成「經過代理的 Google 翻譯」,點了出現 Can't translate this page。所以 `na23.js` 在翻譯頁裡不靠連結本身,而是攔下點擊、只換掉目前網址的 `_x_tr_tl` 參數。**也不能從連結的網址判斷它是哪個語言**(改寫後的網址裡,先出現的 `tl=` 是「目前的語言」),語言要讀 `scripts/translate-links.js` 在 build 時寫進去的 `data-na-tl` 屬性。**寫在 CSS `content` 裡的文字不會被翻譯**,需要被翻譯的字一定要放在 HTML 裡。
 
@@ -156,7 +156,7 @@ const items = hexo.locals.get('data').portfolio;
 
 Fluid 的圖示來自兩份圖示字型,可用的名稱以[官方圖示表](https://hexo.fluid-dev.com/docs/icon/)為準。寫了不存在的 class(例如 `icon-envelope-fill`,正確的是 `icon-mail`)時 build 照樣成功,HTML 裡連結也在,但畫面上是一個看不見、寬度為零的圖示。**加完圖示一定要開頁面用眼睛看。**
 
-字型裡沒有的圖示(例如 itch.io)用 `custom.css` 補:SVG 放 `source/asset/default/`,再寫一個用 `mask` 套 SVG 的 class(見 `custom.css` 的 `.icon-itchio`),設定檔裡只寫該 class、不加 `iconfont`。
+字型裡沒有的圖示(例如 itch.io、X)用 `custom.css` 補:SVG 放 `source/asset/default/`,再寫一個用 `mask` 套 SVG 的 class(見 `custom.css` 的 `.icon-itchio`),設定檔裡只寫該 class、不加 `iconfont`。
 
 **`hexo server` 開著時改 `portfolio.yml`,頁面不會更新**
 
@@ -177,7 +177,7 @@ Fluid 的圖示來自兩份圖示字型,可用的名稱以[官方圖示表](http
 新 repo 啟用 Pages 時預設為「直接發佈 branch」,會把 Markdown 原始碼當網站送出去。必須切換為 Actions 模式:
 
 ```bash
-gh api -X PUT repos/nate0815/nate0815.github.io/pages -f build_type=workflow
+gh api -X PUT repos/na23dev/na23dev.github.io/pages -f build_type=workflow
 ```
 
 **自訂網域的 CNAME 檔位置**
@@ -207,7 +207,7 @@ GitHub Pages(2026-08 查證):
 | 來源 | `Cache-Control` |
 |---|---|
 | `raw.githubusercontent.com` | `max-age=300` |
-| `nate0815.github.io`(Pages) | `max-age=600` |
+| `na23dev.github.io`(Pages) | `max-age=600` |
 
 超出流量軟上限時 GitHub 的處置依 [Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) 第 9 條:「保留暫停帳號、限制檔案託管或限制活動的權利」。以本站規模不會接近,但這是為什麼圖片壓縮被列為硬性規格。
 
@@ -299,6 +299,10 @@ permissions:
 - **設定自訂網域** — https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 - **GitHub Pages 使用限制(容量/流量)** — https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - **GitHub 使用條款(流量限制條款)** — https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
+
+### 文章寫法參考
+
+- **舔壽司的好日子(PeDev)** — https://qwe321qwe321qwe321.github.io/posts/45789/ — 遊戲開發日誌的範例,可參考過程紀錄與動圖的穿插方式。該站同樣用 Hexo(Oranges 主題)
 
 ### 之後可能會用到
 

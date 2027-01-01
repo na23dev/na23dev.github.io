@@ -100,7 +100,7 @@ tagline 會在最後一頁再出現，前後呼應。
 分享專案內的文件建立的目的，以及主要看的對象。
 細節內容可以直接參考repo紀錄
 
-連結:[GitHub Repo(原始碼與文件記錄)](https://github.com/nate0815/GMTK-Game-Jam-2026)
+連結:[GitHub Repo(原始碼與文件記錄)](https://github.com/na23dev/GMTK-Game-Jam-2026)
 
 
 ## 關鍵決策:Color Lab
