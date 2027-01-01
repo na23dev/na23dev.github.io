@@ -156,7 +156,7 @@ const items = hexo.locals.get('data').portfolio;
 
 Fluid 的圖示來自兩份圖示字型,可用的名稱以[官方圖示表](https://hexo.fluid-dev.com/docs/icon/)為準。寫了不存在的 class(例如 `icon-envelope-fill`,正確的是 `icon-mail`)時 build 照樣成功,HTML 裡連結也在,但畫面上是一個看不見、寬度為零的圖示。**加完圖示一定要開頁面用眼睛看。**
 
-字型裡沒有的圖示(例如 itch.io)用 `custom.css` 補:SVG 放 `source/asset/default/`,再寫一個用 `mask` 套 SVG 的 class(見 `custom.css` 的 `.icon-itchio`),設定檔裡只寫該 class、不加 `iconfont`。
+字型裡沒有的圖示(例如 itch.io、X)用 `custom.css` 補:SVG 放 `source/asset/default/`,再寫一個用 `mask` 套 SVG 的 class(見 `custom.css` 的 `.icon-itchio`),設定檔裡只寫該 class、不加 `iconfont`。
 
 **`hexo server` 開著時改 `portfolio.yml`,頁面不會更新**
 

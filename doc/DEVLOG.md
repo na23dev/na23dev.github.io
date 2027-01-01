@@ -64,6 +64,23 @@
 
 ---
 
+## 2027-01-01 — 「關於」頁加上 X(Twitter)連結
+
+**做了什麼**
+
+- `_config.fluid.yml` 的 `about.icons`:Instagram 後面加上 X(https://x.com/NA23_dev)
+- 新增 `source/asset/default/x.svg`(取自 Simple Icons,CC0 授權)與 `custom.css` 的 `.icon-x`
+
+**為什麼**
+
+- 主題的圖示字型只有舊的 Twitter 小鳥,沒有 X,所以比照 itch.io 的做法自己補
+
+**驗證了什麼**
+
+- 重建後 `public/about/index.html` 有連結;截圖看過深色、淺色,X 圖示有顯示且大小與 itch.io 一致。雲端環境擋掉主題的外部 CSS,整體版面沒有驗到
+
+---
+
 ## 2027-01-01 — 合併待辦、加上文章寫法參考
 
 **做了什麼**

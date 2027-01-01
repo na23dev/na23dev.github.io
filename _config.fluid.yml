@@ -1028,6 +1028,8 @@ about:
     # 主題的圖示字型沒有 itch.io,這個圖示是 source/css/custom.css 自己補的
     - { class: "icon-itchio", link: "https://na23dev.itch.io/", tip: "itch.io" }
     - { class: "iconfont icon-instagram-fill", link: "https://www.instagram.com/chiaoguy/", tip: "Instagram" }
+    # X 的圖示同樣由 custom.css 補;主題字型只有舊的 Twitter 小鳥
+    - { class: "icon-x", link: "https://x.com/NA23_dev", tip: "X" }
 
 
 #---------------------------
