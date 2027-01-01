@@ -250,7 +250,7 @@ gh run watch <run-id>      # 盯著某次部署跑完
 
 ### PR 預覽
 
-推上 `main` 以外的分支時,Cloudflare Workers Builds 會 build 一份網站,並把預覽網址留言在 PR 上。正式網站仍然只由 GitHub Pages 部署。
+推上 `main` 以外的分支時,Cloudflare Workers Builds 會 build 一份網站,產生預覽網址。正式網站仍然只由 GitHub Pages 部署。
 
 | 項目 | 設定 |
 |---|---|
@@ -260,6 +260,8 @@ gh run watch <run-id>      # 盯著某次部署跑完
 | Cloudflare 上的設定 | 建置指令 `npx hexo generate`,預覽指令 `npx --yes wrangler@4.177.0 preview`,環境變數 `NODE_VERSION=22` |
 | 搜尋引擎 | Cloudflare 自動在預覽網址加 `X-Robots-Tag: noindex` |
 | 訪客計數 | `scripts/goatcounter.js` 看到 `WORKERS_CI` 就關掉計數,看預覽不會灌水 |
+
+**已知問題**:照 Cloudflare 文件,它應該會在 PR 留言並附上檢查結果,2027-01-01 實測兩者都沒出現,原因未確認。所以預覽網址由 AI 寫在 PR 說明最上面。
 
 **不想用了**:到 Cloudflare 刪掉 `na23-web`,再刪 `wrangler.jsonc` 即可,正式網站不受影響。
 
