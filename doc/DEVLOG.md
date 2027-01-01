@@ -67,6 +67,25 @@
 
 ---
 
+## 2027-01-01 — PR 加上 Cloudflare 預覽網址(試用)
+
+**做了什麼**
+
+- 新增 `wrangler.jsonc` 與 Cloudflare Worker `na23-web`,推上分支就產生預覽網址
+- `scripts/goatcounter.js`:在 Cloudflare build 時關掉計數
+- 更新 TECH「PR 預覽」、WORKFLOW「AI 開的 PR 怎麼合併」、AGENTS「分支與發佈」
+
+**為什麼**
+
+- 使用者想規範分支,考慮過 `main` + `stable`。維持只用 `main`:網站改動小而獨立,多一條線只會讓發文多一步;真正缺的是合併前看得到實際畫面
+- 先試用,不滿意就退回
+
+**排除的方案**
+
+- `stable` 分支:`main` 沒有網址可看,還是要另外做預覽
+
+---
+
 ## 2027-01-01 — GitHub 改名為 na23dev,更新所有網址
 
 **做了什麼**
