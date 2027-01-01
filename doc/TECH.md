@@ -300,6 +300,10 @@ permissions:
 - **GitHub Pages 使用限制(容量/流量)** — https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 - **GitHub 使用條款(流量限制條款)** — https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
 
+### 文章寫法參考
+
+- **舔壽司的好日子(PeDev)** — https://qwe321qwe321qwe321.github.io/posts/45789/ — 遊戲開發日誌的範例,可參考過程紀錄與動圖的穿插方式。該站同樣用 Hexo(Oranges 主題)
+
 ### 之後可能會用到
 
 - **GoatCounter 公開計數說明** — https://www.goatcounter.com/help/visitor-counter
