@@ -62,6 +62,9 @@
 **PR 會自動跑 build 檢查**(`.github/workflows/build-check.yml`):失敗就不要請使用者合併,先修好。
 這道檢查只擋「build 壞掉、頁面變空」;外觀仍然要靠第 4 節的截圖。
 
+**每個 PR 會有 Cloudflare 的預覽網址**(見 TECH「PR 預覽」):開 PR 時把預覽網址寫在說明最上面,請使用者合併時也一起給他。
+預覽網址是公開的,還不能公開的內容不要推上分支(repo 本身也是公開的)。
+
 ## 6. 收工前要回填文件
 
 動到程式、樣式、設定或規格,收工前用 doc-sync skill 回填(Claude Code:`/doc-sync`)。

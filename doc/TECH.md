@@ -41,6 +41,7 @@ NA23_web/
 ├─ _config.yml              Hexo 核心設定(網址、permalink、時區…)
 ├─ _config.fluid.yml        主題設定 ← 改外觀來這裡
 ├─ package.json             相依套件
+├─ wrangler.jsonc           PR 預覽的 Cloudflare 設定,跟正式網站無關
 ├─ package-lock.json        版本鎖定,CI 用 npm ci 讀它,必須 commit
 ├─ README.md                進站點:這是什麼、怎麼跑起來、文件在哪(只放指標)
 ├─ AGENTS.md                給 AI 的工作守則正本(CLAUDE.md 只是匯入它)
@@ -246,6 +247,23 @@ gh run watch <run-id>      # 盯著某次部署跑完
 | `public/about/index.html` 含 `class="na-support` | 關於頁的贊助按鈕不見 |
 
 新增一個「壞了不會報錯」的元件時,在這張表與 workflow 裡各加一列。
+
+### PR 預覽
+
+推上 `main` 以外的分支時,Cloudflare Workers Builds 會 build 一份網站,產生預覽網址。正式網站仍然只由 GitHub Pages 部署。
+
+| 項目 | 設定 |
+|---|---|
+| Cloudflare Worker | `na23-web`,只開預覽網址,沒有正式網址 |
+| 預覽網址 | `https://<分支名>-na23-web.na23-chiao.workers.dev`(分支名的 `/` 會變成 `-`),同一個分支網址不變 |
+| repo 內的設定 | `wrangler.jsonc` |
+| Cloudflare 上的設定 | 建置指令 `npx hexo generate`,預覽指令 `npx --yes wrangler@4.177.0 preview`,環境變數 `NODE_VERSION=22` |
+| 搜尋引擎 | Cloudflare 自動在預覽網址加 `X-Robots-Tag: noindex` |
+| 訪客計數 | `scripts/goatcounter.js` 看到 `WORKERS_CI` 就關掉計數,看預覽不會灌水 |
+
+**已知問題**:照 Cloudflare 文件,它應該會在 PR 留言並附上檢查結果,2027-01-01 實測兩者都沒出現,原因未確認。所以預覽網址由 AI 寫在 PR 說明最上面。
+
+**不想用了**:到 Cloudflare 刪掉 `na23-web`,再刪 `wrangler.jsonc` 即可,正式網站不受影響。
 
 `.github/workflows/deploy.yml` 使用的 action 版本(2026-08 更新):
 

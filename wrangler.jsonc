@@ -1,0 +1,11 @@
+// 只給 PR 預覽用。正式網站在 GitHub Pages,由 .github/workflows/deploy.yml 部署,跟這個檔案無關。
+// 推上 main 以外的分支時,Cloudflare 會 build 網站並產生預覽網址(見 doc/TECH.md「PR 預覽」)。
+{
+  "name": "na23-web",
+  "compatibility_date": "2026-12-30",
+  // 不開正式網址,只開預覽網址
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
