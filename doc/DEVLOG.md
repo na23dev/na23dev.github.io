@@ -36,6 +36,7 @@
 - [ ] IG 個人檔案的連結欄位填上本站網址
 - [ ] ChiaoFlow 草稿還留在 git 歷史紀錄裡,決定要不要處理
 - [ ] kit 新版的規格保護(用指令改 DESIGN 也跳確認框)要不要裝。DESIGN「明確不做的事」目前寫不裝 `design-guard.mjs`
+- [ ] 《你知道你在說什麼嗎》的 `role`、標籤,以及首頁精選的三個作品是否合意
 - [ ] MISSION XMAS 的 demo_04 影片要不要放(畫面下方錄到照片後端的網址)
 
 **要用真實手機或 Claude Code 確認**
@@ -62,6 +63,34 @@
 **長期留意**
 
 - [ ] `asset/` 原圖備份接近 100 MB 時,重新評估存放方式
+
+---
+
+## 2027-01-01 — 新增作品《你知道你在說什麼嗎》
+
+**做了什麼**
+
+- `source/_data/portfolio.yml` 最前面新增《你知道你在說什麼嗎》,設 `featured: true`
+- MISSION XMAS 拿掉 `featured`。首頁精選現在是《你知道你在說什麼嗎》、HAND SIGNAL、AFTERGLOW;MISSION XMAS 仍在作品集
+- 封面放 `source/asset/portfolio/do-you-know-what-youre-saying.jpg`,較大的版本放根目錄 `asset/portfolio/`
+
+**為什麼**
+
+- DESIGN 建議精選只給 2~3 個。MISSION XMAS 是聖誕主題、節日已過,HAND SIGNAL 與 AFTERGLOW 則是使用者先前指定的主打
+- 介紹句沿用遊戲網頁版的官方說明;`role` 依 itch.io 頁面的製作名單,程式由 Claude 負責,所以沒有寫「程式」
+- 標題用中文正式名稱,封面是 itch.io 的英文版
+
+**踩到的坑**
+
+- 雲端環境抓不到 itch.io 的圖,封面是從瀏覽器畫面截下來裁切的,`asset/` 裡那張不是原始檔
+
+**驗證了什麼**
+
+- 重建後首頁與作品集的 HTML 都有新作品,截圖看過兩頁
+
+**還沒做 / 下次要做**
+
+- `role` 與標籤是代寫的,待使用者確認(已加進「目前待辦」)
 
 ---
 
