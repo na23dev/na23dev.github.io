@@ -10,7 +10,7 @@ tags:
 index_img: /posts/mission-xmas-dev-notes/boom.jpg
 ---
 
-> 本文整理自我在[噗浪](https://www.plurk.com/p/3jju6tw021)(2026/12/24)和 IG 上零散的心得，再補上開發當下的紀錄。遊戲可以在 [itch.io](https://na23dev.itch.io/mission-xmas) 直接遊玩，電腦和手機都可以，建議開啟聲音。
+> 本文整理自我在[噗浪](https://www.plurk.com/p/3jju6tw021)（2026/12/24）和 IG 上零散的心得，再補上開發當下的紀錄。遊戲可以在 [itch.io](https://na23dev.itch.io/mission-xmas) 直接遊玩，電腦和手機都可以，建議開啟聲音。
 
 這是一個裝扮聖誕樹的小遊戲，也是我第一次把 3D 的東西做到小遊戲裡。
 
