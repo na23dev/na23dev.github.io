@@ -59,10 +59,12 @@ NA23_web/
 │  ├─ home-feature.js       首頁「精選作品」區塊(after_render:html filter)
 │  ├─ cache-bust.js         替 custom.css / na23.js 的網址加上版本號
 │  ├─ goatcounter.js        依 _config.yml 的 goatcounter 代碼,在每頁加上 GoatCounter 計數程式
+│  ├─ log.js                Log 頁的時間軸(Hexo tag {% log %})
 │  └─ translate-links.js    替選單的翻譯連結加上 data-na-tl(語言)與 translate="no"
 ├─ source/                  ★ 只有這個資料夾底下的東西會被發布
 │  ├─ _posts/               文章
 │  ├─ _data/portfolio.yml   作品集資料
+│  ├─ _data/log.yml         Log 頁的更新紀錄
 │  ├─ about/index.md        關於頁
 │  ├─ portfolio/index.md    作品集頁(內容只有一行 {% portfolio %})
 │  ├─ css/custom.css        自訂樣式(顏色變數 --na-* 都在最上面)
@@ -245,6 +247,7 @@ gh run watch <run-id>      # 盯著某次部署跑完
 | `public/index.html` 含 `custom.css?v=` | `cache-bust.js` 沒作用,訪客會拿到舊 CSS |
 | `public/portfolio/index.html` 含 `class="pf-card` | 作品集卡片是空的(見下方「Hexo tag 外掛裡取不到 `this.site.data`」) |
 | `public/about/index.html` 含 `class="na-support` | 關於頁的贊助按鈕不見 |
+| `public/log/index.html` 含 `class="na-log-day` | Log 頁的時間軸是空的(`log.js` 讀不到 `log.yml`) |
 
 新增一個「壞了不會報錯」的元件時,在這張表與 workflow 裡各加一列。
 
