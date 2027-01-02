@@ -1,0 +1,37 @@
+# ============================================================
+#  Log(網站的更新紀錄,顯示在 /log/)
+#  新增一筆 = 在「最下面」加一段。越下面越新。
+#
+#  每個欄位:
+#    date   必填  日期,寫成 2027-01-02。同一天的會自動排在一起
+#    type   必填  文章 / 作品 / 功能 / 網站 四選一(網站 = 開站、改版這類大事)
+#    text   必填  一句話說做了什麼
+#    url    選填  有填的話,整句會變成連結
+#
+#  只記訪客看得出來的改動。修小錯字、調整內部設定這種寫在 doc/DEVLOG.md 就好。
+#  ⚠️ 預覽時改這個檔案「不會」自動更新:要先按 Ctrl+C 關掉 hexo server 再重開。
+# ============================================================
+
+- { date: 2026-08-05, type: 網站, text: "開站" }
+
+- { date: 2026-10-01, type: 作品, text: "作品集放上六個作品", url: "/portfolio/" }
+- { date: 2026-10-01, type: 文章, text: "聊聊 AFTERGLOW 的設計過程", url: "/posts/afterglow-design-notes/" }
+- { date: 2026-10-01, type: 文章, text: "AFTERGLOW 開發分享", url: "/posts/afterglow-dev-talk/" }
+
+- { date: 2026-10-03, type: 網站, text: "視覺改版：字元招牌、精選作品、深淺兩套配色" }
+- { date: 2026-10-03, type: 功能, text: "選單加上 Translate，可以看英文和日文的機器翻譯" }
+
+- { date: 2026-10-04, type: 作品, text: "HAND SIGNAL", url: "https://na23dev.itch.io/hand-signal" }
+
+- { date: 2026-10-18, type: 功能, text: "頁尾加上訪客計數器" }
+- { date: 2026-10-18, type: 功能, text: "關於頁加上 Ko-fi 贊助按鈕", url: "/about/" }
+
+- { date: 2026-12-25, type: 作品, text: "MISSION XMAS", url: "https://na23dev.itch.io/mission-xmas" }
+- { date: 2026-12-25, type: 文章, text: "聊聊 Mission XMas：一份和玩家一起完成的聖誕禮物", url: "/posts/mission-xmas-dev-notes/" }
+
+- { date: 2027-01-01, type: 作品, text: "你知道你在說什麼嗎", url: "https://na23dev.itch.io/do-you-know-what-youre-saying" }
+- { date: 2027-01-01, type: 網站, text: "網址換成 na23dev.github.io" }
+
+- { date: 2027-01-02, type: 文章, text: "聊聊《你知道你在說什麼嗎》：把聽不懂的會議做成遊戲", url: "/posts/do-you-know-dev-notes/" }
+- { date: 2027-01-02, type: 網站, text: "關於頁重寫，選單變精簡" }
+- { date: 2027-01-02, type: 功能, text: "加上這一頁 Log" }

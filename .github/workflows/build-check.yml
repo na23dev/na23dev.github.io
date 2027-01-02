@@ -49,4 +49,5 @@ jobs:
           need public/index.html          'custom.css?v='   '自訂 CSS 的版本號(cache-bust.js)'
           need public/portfolio/index.html 'class="pf-card' '作品集卡片(portfolio.js 讀 portfolio.yml)'
           need public/about/index.html    'class="na-support' '關於頁的贊助按鈕'
+          need public/log/index.html      'class="na-log-day' 'Log 頁的時間軸(log.js 讀 log.yml)'
           exit $fail

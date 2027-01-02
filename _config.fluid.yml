@@ -385,6 +385,8 @@ navbar:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "首頁" }
     - { key: "portfolio", link: "/portfolio/", icon: "iconfont icon-code", name: "作品集" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill", name: "文章" }
+    # icon-log 是自己加的圖示,在 custom.css
+    - { key: "log", link: "/log/", icon: "icon-log", name: "Log" }
     # 2027-01-02 收起:文章都在同一類,內容跟「文章」頁重複。頁面還在,從文章底下點得到。
     # 有兩種以上的分類時,把「分類」那行的 # 拿掉就會回到選單
     #- { key: "category", link: "/categories/", icon: "iconfont icon-category-fill", name: "分類" }
