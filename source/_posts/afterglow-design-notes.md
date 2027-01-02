@@ -9,7 +9,7 @@ tags:
 index_img: /posts/afterglow-design-notes/level-6-love.jpg
 ---
 
-> 本文原發表於 [Facebook](https://www.facebook.com/dogenate/posts/pfbid02JN7ACVRnAkxNTV65PziWrqAzqahBK8FerA3CennqjD7azqoC42eQjQVr36xRfWpxl)(2026/08/03)。AFTERGLOW 是 GMTK Game Jam 2026 的參賽作品,可以在 [itch.io](https://na23dev.itch.io/afterglow) 直接遊玩。
+> 本文原發表於 [Facebook](https://www.facebook.com/dogenate/posts/pfbid02JN7ACVRnAkxNTV65PziWrqAzqahBK8FerA3CennqjD7azqoC42eQjQVr36xRfWpxl)（2026/08/03）。AFTERGLOW 是 GMTK Game Jam 2026 的參賽作品，可以在 [itch.io](https://na23dev.itch.io/afterglow) 直接遊玩。
 
 前面有發了一些AI協作工作流的紀錄，但以遊戲設計的層面來說，還是有蠻多可以聊的設計決策。
 
@@ -38,14 +38,14 @@ index_img: /posts/afterglow-design-notes/level-6-love.jpg
 一開始也是往填色遊戲的方向去思考，所以玩家的移動方式先以單純的step by step的方式進行。
 
 想像了一下，覺得好像可以試試看。
-所以就先用AI模擬了一下視覺跟操作，因為大致的體驗玩法已經可以被想像了(就…可以預料之後的關卡畫面上格子變更多，所以玩家要手速更快)，
+所以就先用AI模擬了一下視覺跟操作，因為大致的體驗玩法已經可以被想像了（就…可以預料之後的關卡畫面上格子變更多，所以玩家要手速更快），
 所以才想再加入Slide的解謎機制。
 
 到這邊遊戲的主要架構跟系統都逐漸成形了。
 
 ## 關於關卡的設計
 
-在玩家操作方式(Step/Slide)確定、褪色機制也確定後，再來我就開始思考玩家的關卡進程會是怎樣。
+在玩家操作方式（Step/Slide）確定、褪色機制也確定後，再來我就開始思考玩家的關卡進程會是怎樣。
 
 如前面所述，我想做一個小而巧的完整體驗，所以關卡數不會太多，但也不能少到讓人沒有完整體驗的感覺。
 
@@ -79,7 +79,7 @@ index_img: /posts/afterglow-design-notes/level-6-love.jpg
 
 所以就在關卡設計上寫了LOVE。
 
-![第六關 LOVE:彩虹色的最後一關](level-6-love.jpg)
+![第六關 LOVE：彩虹色的最後一關](level-6-love.jpg)
 
 ## 關於主視覺的訂定
 
@@ -105,8 +105,8 @@ index_img: /posts/afterglow-design-notes/level-6-love.jpg
 
 感謝看完這篇文&玩過遊戲的大家，下次我再拿東西出來大家一起玩吧。🥹👍
 
-## 延伸:開發流程簡報
+## 延伸：開發流程簡報
 
 開發的過程，因為想要回饋給遊戲開發社群，所以整理成一份公開的簡報。這份簡報講三件事——這個遊戲的設計、我怎麼用 AI 做出來、過程踩了哪些坑。
 
-投影片與備註整理在這篇:〈[AFTERGLOW 開發分享:一場「讓 AI 直接操作遊戲引擎」的 Game Jam 實驗](/posts/afterglow-dev-talk/)〉。
+投影片與備註整理在這篇：〈[AFTERGLOW 開發分享：一場「讓 AI 直接操作遊戲引擎」的 Game Jam 實驗](/posts/afterglow-dev-talk/)〉。
