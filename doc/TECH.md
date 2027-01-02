@@ -2,7 +2,7 @@
 
 > 給未來的自己與 AI 助手看的技術索引。要改東西之前先看這份,可以少走很多冤枉路。
 >
-> 最後更新:2026-10-03
+> 最後更新:2027-01-02
 
 ---
 
@@ -59,6 +59,7 @@ NA23_web/
 │  ├─ home-feature.js       首頁「精選作品」區塊(after_render:html filter)
 │  ├─ cache-bust.js         替 custom.css / na23.js 的網址加上版本號
 │  ├─ goatcounter.js        依 _config.yml 的 goatcounter 代碼,在每頁加上 GoatCounter 計數程式
+│  ├─ comments.js           文章最下方留言區的外框(theme_inject 的 postComments)
 │  └─ translate-links.js    替選單的翻譯連結加上 data-na-tl(語言)與 translate="no"
 ├─ source/                  ★ 只有這個資料夾底下的東西會被發布
 │  ├─ _posts/               文章
@@ -67,8 +68,10 @@ NA23_web/
 │  ├─ portfolio/index.md    作品集頁(內容只有一行 {% portfolio %})
 │  ├─ css/custom.css        自訂樣式(顏色變數 --na-* 都在最上面)
 │  ├─ js/na23.js            自訂互動:字元招牌、游標軌跡、精選作品換圖、頁尾計數器
+│  ├─ js/comments.js        留言區的讀取與送出
 │  ├─ asset/default/        站台通用圖(頭像、favicon、自訂圖示 SVG)
 │  └─ asset/font/           自己託管的字型檔(VT323)
+├─ comments/                留言板後端(Cloudflare Worker),不發布。見「留言板」
 ├─ asset/                   原圖備份,不發布
 ├─ doc/                     本文件所在
 └─ public/                  build 產物,已 gitignore,不要手動改
@@ -265,6 +268,36 @@ gh run watch <run-id>      # 盯著某次部署跑完
 
 **不想用了**:到 Cloudflare 刪掉 `na23-web`,再刪 `wrangler.jsonc` 即可,正式網站不受影響。
 
+### 留言板
+
+規格見 DESIGN「開發筆記的留言區」。網站是靜態的,留言存在 Cloudflare:
+
+| 部分 | 位置 |
+|---|---|
+| 後端程式 | `comments/worker.js`(API、審核頁、Discord 通知都在這一支) |
+| 資料表 | `comments/schema.sql` |
+| 網站上的外框 / 互動 / 樣式 | `scripts/comments.js`、`source/js/comments.js`、`custom.css` 的 `.na-cm` |
+| 網站連哪個後端 | `_config.yml` 的 `comments`:`test` 給 PR 預覽與 `hexo server`,`live` 給正式網站 |
+
+| Cloudflare 上的東西 | 測試 | 正式 |
+|---|---|---|
+| Worker、D1 資料庫、Turnstile 元件 | 都叫 `na23-comments-test` | 還沒建 |
+| 審核頁 | https://na23-comments-test.na23-chiao.workers.dev/admin | —— |
+
+**密碼類的值只放在 Cloudflare 的 Worker → Settings → Variables and Secrets,型別選 Secret**,不進 repo、不貼在對話裡:
+
+| 名稱 | 用途 | 誰設 |
+|---|---|---|
+| `ADMIN_TOKEN` | 審核頁密碼,至少 16 個字。沒設就誰都進不去 | Chiao |
+| `DISCORD_WEBHOOK` | 通知頻道的網址。沒設就不通知 | Chiao |
+| `TURNSTILE_SECRET`、`HASH_KEY` | 真人驗證、IP 雜湊 | 部署時設好 |
+
+- 通知每 5 分鐘檢查一次,這段時間內的新留言合併成一則
+- D1 的免費額度是**整個帳號共用**的(`already-aligned-stats` 也在用)
+- **改了 `comments/` 合併 PR 不會自動部署**,要另外更新 Cloudflare 上的 Worker。用 `wrangler deploy` 或 API 都可以;用 API 時要保留既有的 Secret(`keep_bindings`)
+- 本機測試:`hexo generate` 走 `live` 設定,想看留言區要用 `hexo server`,或在指令前加 `WORKERS_CI=1`
+- 正式版上線時,在 `build-check.yml` 和上面的檢查表各加一列 `id="na-comments"`
+
 `.github/workflows/deploy.yml` 使用的 action 版本(2026-08 更新):
 
 | Action | 版本 |
@@ -325,7 +358,8 @@ permissions:
 ### 之後可能會用到
 
 - **GoatCounter 公開計數說明** — https://www.goatcounter.com/help/visitor-counter
-- **giscus(留言系統)** — https://giscus.app/zh-TW
+- **Cloudflare Turnstile** — https://developers.cloudflare.com/turnstile/
+- **Cloudflare D1** — https://developers.cloudflare.com/d1/
 - **hexo-generator-sitemap** — https://github.com/hexojs/hexo-generator-sitemap
 - **hexo-generator-feed(RSS)** — https://github.com/hexojs/hexo-generator-feed
 - **Google Search Console** — https://search.google.com/search-console

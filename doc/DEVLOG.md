@@ -40,6 +40,8 @@
 - [ ] 《你知道你在說什麼嗎》的 `role`、標籤,以及首頁精選的三個作品是否合意
 - [ ] MISSION XMAS 的 demo_04 影片要不要放(畫面下方錄到照片後端的網址)
 
+- [ ] 留言區測試版:在 Cloudflare 設 `ADMIN_TOKEN` 與 `DISCORD_WEBHOOK`,實際留言、審核一次
+
 **要用真實手機或 Claude Code 確認**
 
 - [ ] 手機觸控:手指滑過招牌、按鈕大小、精選作品切換鈕
@@ -53,7 +55,8 @@
 - [ ] SEO:裝 sitemap 與 RSS 外掛(提交 Google Search Console 需要 Chiao 登入)
 - [ ] 清掉 `_config.fluid.yml` 裡已無作用的 `banner_img: /img/default.png`
 - [ ] 評估把 `lib.baomitu.com`(中國 360 的 CDN)換成 jsDelivr
-- [ ] 評估留言系統 giscus
+- [x] 評估留言系統 giscus(2027-01-02,不採用,改自架,見當天紀錄)
+- [ ] 留言區:Chiao 試過測試版後,建正式版後端並填 `_config.yml` 的 `comments.live`
 
 **內容**
 
@@ -65,6 +68,31 @@
 **長期留意**
 
 - [ ] `asset/` 原圖備份接近 100 MB 時,重新評估存放方式
+
+---
+
+## 2027-01-02 — 開發筆記文章下方加上留言區(測試版)
+
+**做了什麼**
+
+- 新增留言板後端 `comments/`(Cloudflare Worker + D1)與審核頁,在 Cloudflare 建了測試用的 `na23-comments-test`
+- 新增 `scripts/comments.js`、`source/js/comments.js`,樣式加在 `custom.css` 的 `.na-cm`
+- DESIGN 新增「開發筆記的留言區」,「明確不做的事」加上 giscus(Chiao 在對話中同意:免登入、先審後發、Discord 通知、不寄信、全用免費額度)
+- 合併後正式網站**還不會出現**留言區:`_config.yml` 的 `comments.live` 是空的
+
+**為什麼**
+
+- 想讓看作品文章的人可以留話。作品集頁只有卡片,所以放在卡片連過去的開發筆記文章
+- 不用 giscus:訪客要有 GitHub 帳號。不用 Waline:要另外架伺服器,對現在的文章量太重。不用 Supabase:免費專案一週沒人用會暫停
+- 先審後發:擋廣告和攻擊,也避免留言提到真實公司或人名就直接公開
+- 通知合併成每 5 分鐘一則:被洗版時 Discord 不會一直跳
+- 測試與正式的後端分開:試用時的留言不會混進正式網站
+
+**驗證了什麼**
+
+- 本機跑後端:沒過真人驗證、其他網站送來的、太長或空白、同一來源太頻繁、密碼錯誤都會擋下;留言裡的 HTML 只當文字顯示
+- 截圖看過電腦淺色、390px 深色、320px 淺色與審核頁,沒有水平捲軸;後端斷線時留言區會隱藏
+- 真人驗證在本機是用假的代替,要在預覽網址由真人試一次
 
 ---
 

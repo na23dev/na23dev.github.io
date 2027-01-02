@@ -675,6 +675,143 @@ a.na-support:focus-visible {
   opacity: .75;
 }
 
+/* ---------- 文章最下方的留言區 ----------
+   外框與卡片同一套硬邊;留言本身是閱讀區,用內文的顏色 */
+.na-cm {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--na-line);
+  color: var(--post-text-color);
+}
+
+.na-cm h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  color: var(--post-heading-color);
+}
+
+.na-cm ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.na-cm-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.na-cm-replies .na-cm-item {
+  margin-top: 1rem;
+  padding: 0 0 0 1rem;
+  border-bottom: 0;
+  border-left: 2px solid var(--na-acc);
+}
+
+.na-cm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .6rem;
+  overflow-wrap: anywhere;
+}
+
+.na-cm-head time,
+.na-cm-note,
+.na-cm-empty {
+  color: var(--sec-text-color);
+  font-size: .875rem;
+}
+
+.na-cm-badge {
+  padding: 0 .4rem;
+  border: 1px solid var(--na-warm);
+  color: var(--na-warm);
+  font-size: .75rem;
+}
+
+.na-cm-text {
+  margin: .35rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.na-cm-form {
+  margin-top: 1.5rem;
+}
+
+.na-cm-form label {
+  display: block;
+  margin: 0 0 .35rem;
+}
+
+.na-cm-form input,
+.na-cm-form textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: .6rem .75rem;
+  border: 2px solid var(--na-line);
+  border-radius: 0;
+  background: var(--na-card);
+  color: var(--post-text-color);
+  /* 小於 16px 時 iPhone 點進去會自動放大頁面 */
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.na-cm-form input {
+  max-width: 20rem;
+}
+
+.na-cm-form textarea {
+  resize: vertical;
+}
+
+.na-cm-check {
+  max-width: 20rem;
+}
+
+.na-cm-check:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+.na-cm-send {
+  min-height: 44px;
+  padding: .5rem 1.5rem;
+  border: 2px solid var(--na-btn-line);
+  border-radius: 0;
+  background: var(--na-btn-bg);
+  color: var(--na-btn-fg);
+  font-size: 1rem;
+}
+
+.na-cm-send:disabled {
+  opacity: .5;
+}
+
+.na-cm-form input:focus-visible,
+.na-cm-form textarea:focus-visible,
+.na-cm-send:focus-visible {
+  outline: 3px solid var(--na-acc);
+  outline-offset: 2px;
+}
+
+.na-cm-msg {
+  min-height: 1.6em;
+  margin: .75rem 0 0;
+  color: var(--na-warm);
+}
+
+.na-cm-msg.is-ok {
+  color: var(--na-acc);
+}
+
+.na-cm-note {
+  margin: .25rem 0 0;
+}
+
 /* ---------- 動態效果 ---------- */
 @keyframes na-blink {
   50% { opacity: 0; }

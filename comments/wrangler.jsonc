@@ -1,0 +1,20 @@
+// 留言板後端的設定。跟根目錄的 wrangler.jsonc(PR 預覽)是兩個不同的 Worker。
+// 目前只有測試用的這一份;正式版等 Chiao 試過再建。密碼類的值只存在 Cloudflare,不寫在這裡。
+{
+  "name": "na23-comments-test",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "na23-comments-test", "database_id": "04c68111-b540-4d0b-9709-9c456d3978a9" }
+  ],
+  "vars": {
+    "LABEL": "【測試】",
+    "PUBLIC_URL": "https://na23-comments-test.na23-chiao.workers.dev",
+    "SITE_URL": "https://feat-comments-na23-web.na23-chiao.workers.dev",
+    "ALLOWED_ORIGINS": "https://*-na23-web.na23-chiao.workers.dev,http://localhost:4000"
+  }
+}
