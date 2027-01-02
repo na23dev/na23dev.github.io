@@ -385,8 +385,10 @@ navbar:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "首頁" }
     - { key: "portfolio", link: "/portfolio/", icon: "iconfont icon-code", name: "作品集" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill", name: "文章" }
-    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill", name: "分類" }
-    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "標籤" }
+    # 2027-01-02 收起:文章都在同一類,內容跟「文章」頁重複。頁面還在,從文章底下點得到。
+    # 有兩種以上的分類時,把「分類」那行的 # 拿掉就會回到選單
+    #- { key: "category", link: "/categories/", icon: "iconfont icon-category-fill", name: "分類" }
+    #- { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "標籤" }
     - { key: "about", link: "/about/", icon: "iconfont icon-user-fill", name: "關於" }
     # 機器翻譯:連到 Google 翻譯的網頁代理。網址最後的 u= 是「沒有 JavaScript 時」翻譯的頁面(首頁);
     # 正常情況下 source/js/na23.js 會把它換成訪客當下正在看的那一頁。
