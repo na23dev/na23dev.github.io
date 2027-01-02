@@ -544,7 +544,8 @@ a.na-support:focus-visible {
    itch.io、X:用 mask 套 SVG,顏色取 currentColor,
    所以深淺色模式與滑鼠懸停的顏色都會自動跟著連結變,不用另寫深色版 */
 .icon-itchio,
-.icon-x {
+.icon-x,
+.icon-log {
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -560,6 +561,162 @@ a.na-support:focus-visible {
 .icon-x {
   -webkit-mask: url(/asset/default/x.svg) no-repeat center / contain;
   mask: url(/asset/default/x.svg) no-repeat center / contain;
+}
+
+.icon-log {
+  -webkit-mask: url(/asset/default/log.svg) no-repeat center / contain;
+  mask: url(/asset/default/log.svg) no-repeat center / contain;
+}
+
+/* ---------- Log 頁的時間軸 ----------
+   左欄日期、中間一條線、右欄內容。HTML 由 scripts/log.js 產生。
+   線是每一列自己的 ::before 接起來的,節點的方塊疊在線上 */
+.na-log {
+  --na-log-date: 5rem;   /* 日期欄寬度 */
+  --na-log-gap: 2.25rem; /* 日期與內容之間的寬度,線在正中間 */
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.na-log ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.na-log-year,
+.na-log-day {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--na-log-date) minmax(0, 1fr);
+  column-gap: var(--na-log-gap);
+  padding-bottom: 2rem;
+}
+
+.na-log-year::before,
+.na-log-day::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--na-log-date) + var(--na-log-gap) / 2 - 1px);
+  width: 2px;
+  /* 用招牌靜止時的顏色:深色模式的 --na-line 太暗,線會看不見 */
+  background: var(--na-rest);
+}
+
+/* 線從第一個年份的中間開始,到最後一個節點為止 */
+.na-log-year:first-child::before {
+  top: 1rem;
+}
+
+.na-log-day:last-child::before {
+  bottom: auto;
+  height: 1rem;
+}
+
+.na-log-day::after {
+  content: "";
+  position: absolute;
+  top: .55rem;
+  left: calc(var(--na-log-date) + var(--na-log-gap) / 2 - 6px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--na-rest);
+  background: var(--board-bg-color);
+}
+
+/* 最新的節點點亮 */
+.na-log-day:last-child::after {
+  border-color: var(--na-acc);
+  background: var(--na-acc);
+}
+
+.na-log-year h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--na-acc);
+  font-family: var(--na-term);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 2rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.na-log-day time {
+  color: var(--post-heading-color);
+  font-family: var(--na-term);
+  font-size: 1.35rem;
+  line-height: 1.75rem;
+  text-align: right;
+}
+
+.na-log-day li {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0 0 .5rem;
+  line-height: 1.75rem;
+}
+
+.na-log-day li:last-child {
+  margin-bottom: 0;
+}
+
+.na-log-type {
+  flex-shrink: 0;
+  padding: 0 .4rem;
+  border: 1px solid var(--na-line);
+  color: var(--sec-text-color);
+  font-size: .75rem;
+  line-height: 1.35rem;
+}
+
+.na-log-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 這一頁不在主題的 .markdown-body 裡,連結顏色要自己給 */
+.na-log-text a {
+  color: var(--post-link-color);
+}
+
+.na-log-text a:hover,
+.na-log-text a:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+  .na-log {
+    --na-log-date: 3.25rem;
+    --na-log-gap: 1.75rem;
+  }
+
+  .na-log-year h2 {
+    font-size: 1.4rem;
+  }
+
+  .na-log-day time {
+    font-size: 1.15rem;
+  }
+
+  /* 標籤移到文字上面,文字才有足夠的寬度 */
+  .na-log-day li {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .na-log-type {
+    display: inline-block;
+  }
+
+  .na-log-text {
+    display: block;
+  }
 }
 
 /* ---------- 手機版調整 ----------

@@ -64,6 +64,7 @@
 | `/` | 首頁,文章列表 | 自動產生 |
 | `/posts/<英文代號>/` | 單篇文章 | `source/_posts/*.md` |
 | `/portfolio/` | 作品集 | `source/portfolio/index.md` + `source/_data/portfolio.yml` |
+| `/log/` | 網站的更新紀錄 | `source/log/index.md` + `source/_data/log.yml` |
 | `/about/` | 關於我 | `source/about/index.md` |
 | `/archives/` | 文章封存 | 自動產生 |
 | `/categories/` | 分類列表 | 自動產生 |
@@ -85,7 +86,7 @@
 
 順序即為 `_config.fluid.yml` 的 `navbar.menu` 設定:
 
-`首頁` → `作品集` → `文章` → `關於` → `Translate`
+`首頁` → `作品集` → `文章` → `Log` → `關於` → `Translate`
 
 作品集排在文章之前,因為它是給「來看你能做什麼」的訪客看的,優先級高於瀏覽文章。
 
@@ -185,6 +186,16 @@
 | 費用 | 全部用免費額度(Cloudflare 與 Discord) |
 
 防機器人用 Cloudflare Turnstile。這是外部程式,所以訪客點進表單才載入,只看文章的人不會載到。
+
+### Log 頁(更新紀錄)
+
+像年表的直式時間軸,讓訪客看到網站什麼時候開站、哪天更新了什麼。資料在 `source/_data/log.yml`,由 `scripts/log.js` 產生。
+
+- 左欄是日期,中間一條線,右欄是那天做的事。**由舊到新,越往下越新**;換年時插入年份,同一天的合併成一個節點
+- 最新的節點用重點色填滿,其他是空心方塊
+- 每一筆有一個類型:`文章`、`作品`、`功能`、`網站`(開站、改版這類大事)。有對應頁面的整句是連結
+- **只記訪客看得出來的改動**,一句話寫完。修錯字、調內部設定只寫在 DEVLOG
+- 靜態頁面,沒有動態效果
 
 ---
 
