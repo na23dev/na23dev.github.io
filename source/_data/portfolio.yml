@@ -24,7 +24,7 @@
 # ---------- 個人作品 ----------
 
 - title: 你知道你在說什麼嗎
-  desc: 老闆的話有一半聽不清楚,你來填。
+  desc: 老闆的話有一半聽不清楚，你來填。
   cover: /asset/portfolio/do-you-know-what-youre-saying.jpg
   year: 2026
   role: 設計、美術指導、文案
@@ -38,7 +38,7 @@
     - { text: "開發筆記", url: "/posts/do-you-know-dev-notes/" }
 
 - title: MISSION XMAS
-  desc: 把聖誕樹掛滿奇怪的東西,拍一張拍立得帶走。
+  desc: 把聖誕樹掛滿奇怪的東西，拍一張拍立得帶走。
   cover: /asset/portfolio/mission-xmas.jpg
   year: 2026
   role: 設計、美術指導、程式
@@ -50,7 +50,7 @@
     - { text: "開發筆記", url: "/posts/mission-xmas-dev-notes/" }
 
 - title: HAND SIGNAL
-  desc: 手勢感應的小實驗:對著鏡頭張手上升、握拳衝刺。
+  desc: 手勢感應的小實驗：對著鏡頭張手上升、握拳衝刺。
   cover: /asset/portfolio/hand-signal.jpg
   year: 2026
   role: 設計、美術指導、程式
@@ -63,7 +63,7 @@
     - { text: "遊玩", url: "https://na23dev.itch.io/hand-signal" }
 
 - title: AFTERGLOW
-  desc: 走過的路會隨顏色褪去,路徑本身就是倒數的解謎遊戲。
+  desc: 走過的路會隨顏色褪去，路徑本身就是倒數的解謎遊戲。
   cover: /asset/portfolio/afterglow.jpg
   year: 2026
   role: 設計、美術、程式
@@ -99,7 +99,7 @@
     - { text: "Jam 頁面", url: "https://itch.io/jam/2026-garena-rayark-game-jam/rate/4674943" }
 
 - title: There Is No Loop
-  desc: 三個看似無限循環的小遊戲,目標是找到出路。
+  desc: 三個看似無限循環的小遊戲，目標是找到出路。
   cover: /asset/portfolio/there-is-no-loop.jpg
   year: 2025
   tags:
@@ -111,7 +111,7 @@
     - { text: "Jam 頁面", url: "https://itch.io/jam/gmtk-2025/rate/3779334" }
 
 - title: Where is My Mom?
-  desc: 幫貓咪蓋出落腳處,一路找到媽媽。
+  desc: 幫貓咪蓋出落腳處，一路找到媽媽。
   cover: /asset/portfolio/where-is-my-mom.png
   year: 2024
   role: 遊戲設計

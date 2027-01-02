@@ -385,8 +385,10 @@ navbar:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "首頁" }
     - { key: "portfolio", link: "/portfolio/", icon: "iconfont icon-code", name: "作品集" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill", name: "文章" }
-    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill", name: "分類" }
-    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "標籤" }
+    # 2027-01-02 收起:文章都在同一類,內容跟「文章」頁重複。頁面還在,從文章底下點得到。
+    # 有兩種以上的分類時,把「分類」那行的 # 拿掉就會回到選單
+    #- { key: "category", link: "/categories/", icon: "iconfont icon-category-fill", name: "分類" }
+    #- { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "標籤" }
     - { key: "about", link: "/about/", icon: "iconfont icon-user-fill", name: "關於" }
     # 機器翻譯:連到 Google 翻譯的網頁代理。網址最後的 u= 是「沒有 JavaScript 時」翻譯的頁面(首頁);
     # 正常情況下 source/js/na23.js 會把它換成訪客當下正在看的那一頁。
@@ -532,7 +534,7 @@ index:
 
     # 为空则按 hexo config.subtitle 显示，支持列表格式来实现随机选择一行文字显示
     # If empty, text based on `subtitle` in hexo config, support list format to random selection of a row for display
-    text: "遊戲開發心得、讀書筆記,以及我做過的東西"
+    text: "下班後的 dev time"
 
     # 通过 API 接口作为首页副标题的内容，必须返回的是 JSON 格式，如果请求失败则按 text 字段显示，该功能必须先开启 typing 打字机功能
     # Subtitle of the homepage through the API, must be returned a JSON. If the request fails, it will be displayed in `text` value. This feature must first enable the typing animation
@@ -1019,7 +1021,7 @@ about:
   banner_mask_alpha: 0.3
   avatar: /asset/default/avatar.jpg
   name: "NA23.Chiao"
-  intro: "白天是科技業 PM · 下班做獨立遊戲"
+  intro: "白天是科技業 PM · 下班做遊戲或其他酷東西"
   # 更多图标可从 https://hexo.fluid-dev.com/docs/icon/ 查找，`class` 代表图标的 css class，添加 `qrcode` 后，图标不再是链接而是悬浮二维码
   # More icons can be found from https://hexo.fluid-dev.com/docs/en/icon/  `class` is the css class of the icon. If adding `qrcode`, the icon is no longer a link, but a hovering QR code
   icons:
