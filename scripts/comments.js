@@ -33,7 +33,7 @@ hexo.extend.filter.register('theme_inject', injects => {
     <div class="na-cm-check"></div>
     <button type="submit" class="na-cm-send">送出</button>
     <p class="na-cm-msg" role="status"></p>
-    <p class="na-cm-note">留言看過才會公開。想刪掉自己的留言,再留一則跟我說就好。</p>
+    <p class="na-cm-note">留言看過才會公開。想刪掉自己的留言，再留一則跟我說就好。</p>
   </form>
 </section>
 <script src="/js/comments.js" defer></script>

@@ -23,9 +23,9 @@
   var ERRORS = {
     bad_name: '暱稱要 1 到 20 個字。',
     bad_body: '留言要 1 到 800 個字。',
-    not_human: '真人驗證沒有通過,請再驗證一次。',
-    too_many: '留言太頻繁了,晚一點再來。',
-    busy: '待看的留言太多了,過幾天再來。'
+    not_human: '真人驗證沒有通過，請再驗證一次。',
+    too_many: '留言太頻繁了，晚一點再來。',
+    busy: '待看的留言太多了，過幾天再來。'
   };
 
   function el(tag, cls, text) {
@@ -60,7 +60,7 @@
       var sub = parent.querySelector('ol') || parent.appendChild(el('ol', 'na-cm-replies'));
       sub.appendChild(item(c));
     });
-    if (!comments.length) list.replaceWith(el('p', 'na-cm-empty', '玩過或看完有什麼想法,都可以留在這裡。'));
+    if (!comments.length) list.replaceWith(el('p', 'na-cm-empty', '玩過或看完有什麼想法，都可以留在這裡。'));
   }
 
   /* Turnstile 的深淺色跟網站走,不是跟系統走 */
@@ -74,13 +74,13 @@
         theme: document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? 'dark' : 'light',
         callback: function (t) { token = t; if (msg.dataset.wait) say(''); },
         'expired-callback': function () { token = ''; },
-        'error-callback': function () { token = ''; say('真人驗證載入失敗,重新整理再試一次。'); return true; }
+        'error-callback': function () { token = ''; say('真人驗證載入失敗，重新整理再試一次。'); return true; }
       });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=naTurnstileReady&render=explicit';
     s.async = true;
-    s.onerror = function () { loading = false; s.remove(); say('真人驗證載入失敗,可能被瀏覽器的擋廣告功能擋住了。'); };
+    s.onerror = function () { loading = false; s.remove(); say('真人驗證載入失敗，可能被瀏覽器的擋廣告功能擋住了。'); };
     document.head.appendChild(s);
   }
 
@@ -109,10 +109,10 @@
       return r.json().then(function (j) {
         if (!r.ok) throw { known: ERRORS[j.error] };
         form.elements.body.value = '';
-        say('收到了,謝謝!我看過就會公開。', true);
+        say('收到了，謝謝！我看過就會公開。', true);
       });
     }).catch(function (err) {
-      say((err && err.known) || '沒有送出成功,你寫的內容還在,等一下再試。');
+      say((err && err.known) || '沒有送出成功，你寫的內容還在，等一下再試。');
     }).then(function () {
       /* 驗證碼只能用一次,不管成不成功都換一個新的 */
       send.disabled = false;

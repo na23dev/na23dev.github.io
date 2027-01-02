@@ -79,6 +79,7 @@
 - 新增留言板後端 `comments/`(Cloudflare Worker + D1)與審核頁,在 Cloudflare 建了測試用的 `na23-comments-test`
 - 新增 `scripts/comments.js`、`source/js/comments.js`,樣式加在 `custom.css` 的 `.na-cm`
 - DESIGN 新增「開發筆記的留言區」,「明確不做的事」加上 giscus(Chiao 在對話中同意:免登入、先審後發、Discord 通知、不寄信、全用免費額度)
+- 留言區給訪客看的字改用全形標點(Chiao 指定)
 - 合併後正式網站**還不會出現**留言區:`_config.yml` 的 `comments.live` 是空的
 
 **為什麼**
