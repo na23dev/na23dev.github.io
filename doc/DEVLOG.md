@@ -41,7 +41,6 @@
 - [ ] MISSION XMAS 的 demo_04 影片要不要放(畫面下方錄到照片後端的網址)
 
 - [x] 留言區測試版:在 Cloudflare 設 `ADMIN_TOKEN` 與 `DISCORD_WEBHOOK`,實際留言、審核一次(2027-01-02)
-- [ ] 留言區:Chiao 還有想小優化的地方,改完再發布
 
 **要用真實手機或 Claude Code 確認**
 
@@ -57,7 +56,7 @@
 - [ ] 清掉 `_config.fluid.yml` 裡已無作用的 `banner_img: /img/default.png`
 - [ ] 評估把 `lib.baomitu.com`(中國 360 的 CDN)換成 jsDelivr
 - [x] 評估留言系統 giscus(2027-01-02,不採用,改自架,見當天紀錄)
-- [ ] 留言區:小優化改完後,建正式版後端並填 `_config.yml` 的 `comments.live`
+- [x] 留言區上線(2027-01-02,測試版後端直接轉正)
 
 **內容**
 
@@ -69,6 +68,25 @@
 **長期留意**
 
 - [ ] `asset/` 原圖備份接近 100 MB 時,重新評估存放方式
+
+---
+
+## 2027-01-02 — 留言區上線,測試版後端直接轉正
+
+**做了什麼**
+
+- Cloudflare 上的 `na23-comments-test` 改成正式設定:允許 `na23dev.github.io`、拿掉【測試】字樣、Turnstile 加上正式網域
+- `_config.yml` 的 `comments` 從 test/live 兩組合成一組,`scripts/comments.js` 跟著簡化
+- 試用時的兩則留言改成「不公開」。Log 加一筆,build 檢查加上留言區,WORKFLOW 加上「審核留言」
+
+**為什麼**
+
+- 原本要另外建一套正式後端,Chiao 想直接用現有的:密碼和 Discord 都設好了,重建只是多設一次
+- 代價是名字還有 test,以及 PR 預覽送出的留言會進正式的待審清單。因為先審後發,不會直接公開
+
+**驗證了什麼**
+
+- 重建後四篇開發筆記都有留言區;上線後在正式網址確認留言區與真人驗證有載入
 
 ---
 

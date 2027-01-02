@@ -113,15 +113,11 @@ theme: fluid
 goatcounter: na23
 
 # 文章留言區
-## test 給 PR 預覽與本機預覽用,live 給正式網站用。留空就不顯示留言區。
-## 這兩個值都是公開的(sitekey 不是密碼)。見 scripts/comments.js 與 doc/TECH.md「留言板」
+## 留空就不顯示留言區。這兩個值都是公開的(sitekey 不是密碼)。
+## 見 scripts/comments.js 與 doc/TECH.md「留言板」
 comments:
-  test:
-    api: https://na23-comments-test.na23-chiao.workers.dev
-    sitekey: "0x4AAAAAAHNlZYvjRbuiqEWk"
-  live:
-    api:
-    sitekey:
+  api: https://na23-comments-test.na23-chiao.workers.dev
+  sitekey: "0x4AAAAAAHNlZYvjRbuiqEWk"
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

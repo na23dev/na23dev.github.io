@@ -207,6 +207,16 @@ gh run list --limit 3
 
 ---
 
+## 二之二、審核留言
+
+1. Discord 跳出新留言通知後,打開[審核頁](https://na23-comments-test.na23-chiao.workers.dev/admin),輸入審核密碼(就是 Cloudflare 上的 `ADMIN_TOKEN`)
+2. 按「公開」、「公開並回覆」、「不公開」或「刪除」。**刪除要按兩次**:第一次按會變成「確定刪除?無法復原」,再按一次才會真的刪掉
+3. 公開後最多約 30 秒會出現在文章下方
+
+某一篇文章不想開留言,就在 frontmatter 加一行 `comments: false`。
+
+---
+
 ## 三、修改已發布的內容
 
 1. 找到對應檔案直接改

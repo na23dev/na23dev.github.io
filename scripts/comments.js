@@ -2,9 +2,8 @@
  * 文章最下方的留言區
  *
  * 分類是「遊戲開發」的文章會有;某一篇不想要,就在 frontmatter 寫 comments: false。
- * 後端網址與 Turnstile 公開金鑰寫在 _config.yml 的 comments,兩組分開:
- *   test  PR 預覽與本機預覽用,連測試資料庫
- *   live  正式網站用。留空就不顯示留言區
+ * 後端網址與 Turnstile 公開金鑰寫在 _config.yml 的 comments,留空就不顯示留言區。
+ * ⚠️ PR 預覽與本機預覽連的是同一個後端,在那裡送出的留言會進正式的待審清單。
  *
  * 這裡只放外框(預設隱藏),內容由 source/js/comments.js 讀到資料後才顯示,
  * 所以後端壞掉時文章照常,只是看不到留言區。後端程式在根目錄的 comments/。
@@ -13,10 +12,9 @@
 const CATEGORY = '遊戲開發';
 
 hexo.extend.filter.register('theme_inject', injects => {
-  const preview = !!process.env.WORKERS_CI || hexo.env.cmd === 'server' || hexo.env.cmd === 's';
-  const conf = (hexo.config.comments || {})[preview ? 'test' : 'live'] || {};
+  const conf = hexo.config.comments || {};
   if (!conf.api || !conf.sitekey) {
-    hexo.log.info('[comments] _config.yml 沒有填這個環境的後端,不顯示留言區。');
+    hexo.log.info('[comments] _config.yml 沒有填 comments,不顯示留言區。');
     return;
   }
 

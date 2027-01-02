@@ -251,6 +251,7 @@ gh run watch <run-id>      # 盯著某次部署跑完
 | `public/portfolio/index.html` 含 `class="pf-card` | 作品集卡片是空的(見下方「Hexo tag 外掛裡取不到 `this.site.data`」) |
 | `public/about/index.html` 含 `class="na-support` | 關於頁的贊助按鈕不見 |
 | `public/log/index.html` 含 `class="na-log-day` | Log 頁的時間軸是空的(`log.js` 讀不到 `log.yml`) |
+| `public/posts/do-you-know-dev-notes/index.html` 含 `id="na-comments"` | 文章下方的留言區不見 |
 
 新增一個「壞了不會報錯」的元件時,在這張表與 workflow 裡各加一列。
 
@@ -280,12 +281,12 @@ gh run watch <run-id>      # 盯著某次部署跑完
 | 後端程式 | `comments/worker.js`(API、審核頁、Discord 通知都在這一支) |
 | 資料表 | `comments/schema.sql` |
 | 網站上的外框 / 互動 / 樣式 | `scripts/comments.js`、`source/js/comments.js`、`custom.css` 的 `.na-cm` |
-| 網站連哪個後端 | `_config.yml` 的 `comments`:`test` 給 PR 預覽與 `hexo server`,`live` 給正式網站 |
+| 網站連哪個後端 | `_config.yml` 的 `comments` |
+| 後端(Worker、D1 資料庫) | 都叫 `na23-comments-test`;Turnstile 元件叫 `na23-comments` |
+| 審核頁 | https://na23-comments-test.na23-chiao.workers.dev/admin |
 
-| Cloudflare 上的東西 | 測試 | 正式 |
-|---|---|---|
-| Worker、D1 資料庫、Turnstile 元件 | 都叫 `na23-comments-test` | 還沒建 |
-| 審核頁 | https://na23-comments-test.na23-chiao.workers.dev/admin | —— |
+**名字有 test,但它是正式版**:原本是測試版,Chiao 試過後直接轉正,密碼與通知不用重設。Worker 改名會換網址,所以沒改。
+**PR 預覽與 `hexo server` 連的是同一個後端**,在那裡送出的留言會進正式的待審清單(沒審核就不會公開)。
 
 **密碼類的值只放在 Cloudflare 的 Worker → Settings → Variables and Secrets,型別選 Secret**,不進 repo、不貼在對話裡:
 
@@ -299,8 +300,7 @@ gh run watch <run-id>      # 盯著某次部署跑完
 - 通知每 5 分鐘檢查一次,這段時間內的新留言合併成一則
 - D1 的免費額度是**整個帳號共用**的(`already-aligned-stats` 也在用)
 - **改了 `comments/` 合併 PR 不會自動部署**,要另外更新 Cloudflare 上的 Worker。用 `wrangler deploy` 或 API 都可以;用 API 時要保留既有的 Secret(`keep_bindings`)
-- 本機測試:`hexo generate` 走 `live` 設定,想看留言區要用 `hexo server`,或在指令前加 `WORKERS_CI=1`
-- 正式版上線時,在 `build-check.yml` 和上面的檢查表各加一列 `id="na-comments"`
+- 換網域(例如 `na23.dev`)時,Worker 的 `ALLOWED_ORIGINS`、`SITE_URL` 和 Turnstile 元件的網域都要加上新網域,否則留言區會整個消失
 
 `.github/workflows/deploy.yml` 使用的 action 版本(2026-08 更新):
 

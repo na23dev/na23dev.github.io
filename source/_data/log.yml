@@ -35,3 +35,4 @@
 - { date: 2027-01-02, type: 文章, text: "聊聊《你知道你在說什麼嗎》：把聽不懂的會議做成遊戲", url: "/posts/do-you-know-dev-notes/" }
 - { date: 2027-01-02, type: 網站, text: "關於頁重寫，選單變精簡" }
 - { date: 2027-01-02, type: 功能, text: "加上這一頁 Log" }
+- { date: 2027-01-02, type: 功能, text: "開發筆記文章下方可以留言了" }
