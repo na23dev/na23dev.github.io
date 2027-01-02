@@ -50,4 +50,5 @@ jobs:
           need public/portfolio/index.html 'class="pf-card' '作品集卡片(portfolio.js 讀 portfolio.yml)'
           need public/about/index.html    'class="na-support' '關於頁的贊助按鈕'
           need public/log/index.html      'class="na-log-day' 'Log 頁的時間軸(log.js 讀 log.yml)'
+          need public/posts/do-you-know-dev-notes/index.html 'id="na-comments"' '文章下方的留言區(comments.js)'
           exit $fail

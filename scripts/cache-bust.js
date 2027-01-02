@@ -17,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const FILES = ['/css/custom.css', '/js/na23.js'];
+const FILES = ['/css/custom.css', '/js/na23.js', '/js/comments.js'];
 
 function version(url) {
   const file = path.join(hexo.source_dir, url);
