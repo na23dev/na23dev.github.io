@@ -292,6 +292,7 @@ gh run watch <run-id>      # 盯著某次部署跑完
 | `DISCORD_WEBHOOK` | 通知頻道的網址。沒設就不通知 | Chiao |
 | `TURNSTILE_SECRET`、`HASH_KEY` | 真人驗證、IP 雜湊 | 部署時設好 |
 
+- 在後台新增密碼時類型要選 **Secret**。選成 Variable 會直接顯示明碼,還會跳出橘色框建議把值寫進 `wrangler.jsonc`:**不要照做**,repo 是公開的
 - 通知每 5 分鐘檢查一次,這段時間內的新留言合併成一則
 - D1 的免費額度是**整個帳號共用**的(`already-aligned-stats` 也在用)
 - **改了 `comments/` 合併 PR 不會自動部署**,要另外更新 Cloudflare 上的 Worker。用 `wrangler deploy` 或 API 都可以;用 API 時要保留既有的 Secret(`keep_bindings`)
